@@ -1,4 +1,4 @@
-#summary Database Wiki on App Engine
+Database Wiki on App Engine
 = Introduction =
 Thanks to the servlet interface and improved MySQL backend, deploying the whole Database Wiki to the cloud was accomplishable.
 This is a brief documentation on how to set the system up to be able to run locally, as well as remotely in the Google App Engine.
