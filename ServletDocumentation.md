@@ -2,7 +2,7 @@ Documentation of the DatabaseWiki servlet interface
 
 # Introduction
 
-The servlet interface for the Database Wiki was written mainly to get rid of the dependence on the non-standard _com.sun.net.httpserver_ framework the project has been using. This brings the possibility to run the whole system on a more standard servlet engine such as [http://tomcat.apache.org Apache Tomcat], while also making it potentially easier to run on a cloud-based service, such as [https://developers.google.com/appengine Google App Engine].
+The servlet interface for the Database Wiki was written mainly to get rid of the dependence on the non-standard _com.sun.net.httpserver_ framework the project has been using. This brings the possibility to run the whole system on a more standard servlet engine such as [Apache Tomcat](http://tomcat.apache.org), while also making it potentially easier to run on a cloud-based service, such as [Google App Engine](https://developers.google.com/appengine).
 
 
 # Details
@@ -35,26 +35,39 @@ See DatabaseWikiInternals for explanation of the internal Database Wiki classes.
 
 Instructions differ only in the system deployment and Tomcat configuration:
 
- 1 Check out sources:
-    svn checkout https://database-wiki.googlecode.com/svn/trunk/database-wiki dbwiki
-    cd dbwiki
+ 1. Check out sources:
 
- 2 Install and configure PostgreSQL; create a PostgreSQL user and a database owned by that user. Give the user a password. Make sure the server is running and the password is correct before proceeding. If you want to use a remote database then you may need to ask its administrator to do this for you, if not, consult the PostgreSQL documentation.
- 3 Create config and initial user list files:
-    cd resources/configuration/server
-    cp config.sample config
-    cp users.sample users
- 4 Edit config so that JDBC_USER is the username and JDBC_PASSWORD is that user's password. If the PostgreSQL server you want to use is remote, then change JDBC_URL to point to the appropriate host instead of localhost.
- 5 Change back to the root of the source tree and initialize the database. This should succeed with no output if everything is configured correctly. You can confirm this by checking that the three `'_*'` tables have been added to the dbwiki database.
-    cd ../../..
-    ./create-server.sh
- 6 Build and deploy the package:
-    ant build-war
-    cp dist/DatabaseWiki.war <tomcat>/webapps
- 7 Configure Tomcat to make Database Wiki the root application. Add the following line under `<Host>` to _conf/server.xml_ in the Tomcat installation folder:
-    <Context path="" docBase="DatabaseWiki" reloadable="true"></Context>
- 8 Restart Tomcat:
-    /etc/init.d/tomcat7 restart
- 9 Test that the server is running correctly by visiting:
-    http://localhost:8080
- 10 Once you've confirmed that the server is running correctly you can load some data. See LoadingData or QueryVisualizationTutorial.
+        svn checkout https://database-wiki.googlecode.com/svn/trunk/database-wiki dbwiki
+        cd dbwiki
+
+ 2. Install and configure PostgreSQL; create a PostgreSQL user and a database owned by that user. Give the user a password. Make sure the server is running and the password is correct before proceeding. If you want to use a remote database then you may need to ask its administrator to do this for you, if not, consult the PostgreSQL documentation.
+ 3. Create config and initial user list files:
+
+        cd resources/configuration/server
+        cp config.sample config
+        cp users.sample users
+
+ 4. Edit config so that JDBC_USER is the username and JDBC_PASSWORD is that user's password. If the PostgreSQL server you want to use is remote, then change JDBC_URL to point to the appropriate host instead of localhost.
+ 5. Change back to the root of the source tree and initialize the database. This should succeed with no output if everything is configured correctly. You can confirm this by checking that the three `'_*'` tables have been added to the dbwiki database.
+
+        cd ../../..
+        ./create-server.sh
+
+ 6. Build and deploy the package:
+
+        ant build-war
+        cp dist/DatabaseWiki.war <tomcat>/webapps
+
+ 7. Configure Tomcat to make Database Wiki the root application. Add the following line under `<Host>` to _conf/server.xml_ in the Tomcat installation folder:
+
+        <Context path="" docBase="DatabaseWiki" reloadable="true"></Context>
+
+ 8. Restart Tomcat:
+
+        /etc/init.d/tomcat7 restart
+
+ 9. Test that the server is running correctly by visiting:
+
+        http://localhost:8080
+
+ 10. Once you've confirmed that the server is running correctly you can load some data. See LoadingData or QueryVisualizationTutorial.
