@@ -1,4 +1,4 @@
-#summary Installation instructions.
+Installation instructions.
 
 = Introduction =
 
