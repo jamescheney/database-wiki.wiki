@@ -27,7 +27,7 @@ Prerequisites:
   ant compile
 }}}
 
-3.  Create a PostgreSQL user (e.g. {{dbwiki}}) and a database owned by that user (e.g. also "dbwiki").  Give the user a password.  Make sure the server is running and the password is correct before proceeding.  If you want to use a remote database then you may need to ask its administrator to do this for you, if not, consult the PostgreSQL documentation.  (MySQL should also work, but is not yet tested/documented).
+3.  Create a PostgreSQL user (e.g. {{{dbwiki}}}) and a database owned by that user (e.g. also "dbwiki").  Give the user a password.  Make sure the server is running and the password is correct before proceeding.  If you want to use a remote database then you may need to ask its administrator to do this for you, if not, consult the PostgreSQL documentation.  (MySQL should also work, but is not yet tested/documented).
 
 4.  Create config and initial user list files:
 {{{
