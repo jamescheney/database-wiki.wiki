@@ -120,7 +120,7 @@ XAQL queries make use of XPath expressions as defined above. Each query has a FR
     <provenance_user_expr> ::= BY <user> (USING (COPY | DELETE | INSERT | UPDATE))?
     
 
-= Visualising query results =
+# Visualising query results
 
 Basic support is provided for rendering data returned by queries in a chart or in Google Maps. A `CHART:` prefix on a query expects a collection of (string, number, ..., number) rows. The results are rendered as a column chart. The chart can be parameterised by its dimensions. A prefix `CHART(<xsize>,<ysize>):` specifies a chart of size `<xsize> * <ysize>` pixels. (The default size is 800*600 pixels.)
 
