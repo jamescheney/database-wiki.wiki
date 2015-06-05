@@ -79,18 +79,18 @@ The `_user` table contains the users, ids and passwords.
  * `password` - unencrypted (!) password
 
 ### `_database`
-{{{
-table "_database" with 
-    (id                   : DatabaseId, # key
-     name                 : String,
-     title                : String,
-     authentication       : Authentication,
-     auto_schema_changes  : AutoSchemaChanges, 
-     css_version          : ConfigFileId,
-     layout_version       : ConfigFileId,
-     template_version     : ConfigFileId,
-     url_decoding_version : ConfigFileId)
-}}}
+
+    table "_database" with 
+        (id                   : DatabaseId, # key
+         name                 : String,
+         title                : String,
+         authentication       : Authentication,
+         auto_schema_changes  : AutoSchemaChanges, 
+         css_version          : ConfigFileId,
+         layout_version       : ConfigFileId,
+         template_version     : ConfigFileId,
+         url_decoding_version : ConfigFileId)
+
 
 The `_database` table contains one row for each top-level database.  
 
@@ -102,16 +102,16 @@ The `_database` table contains one row for each top-level database.
  * `css_version`, `layout_version`, `template_version - version of the config files used to render this database and to decode URL's (foreign key)
  * `url_decoding_version` - version of the config file containing the URL decoding rules (foreign key).
 
-=== `_presentation` ===
-{{{
-  table "_presentation" with
-    (database       : DatabaseId, # key
-     type          : Int,        # key
-     version       : Int,        # key
-     time          : Time,
-     uid           : UserId,
-     value         : String)
-}}}
+### `_presentation` 
+
+      table "_presentation" with
+        (database       : DatabaseId, # key
+         type          : Int,        # key
+         version       : Int,        # key
+         time          : Time,
+         uid           : UserId,
+         value         : String)
+    
 The `_presentation` table stores all versions of the three configuration files used to customize the look of a database.  These include a CSS file, a HTML template, and a layout file that controls how the entries and data trees are rendered.  These are editable through the Web interface.
  * `database` - the ID of the database to which this file belongs.
  * `type` - a number (CSS = 1, Template = 2, Layout = 3)  
@@ -122,23 +122,22 @@ The `_presentation` table stores all versions of the three configuration files u
 
 *Constraints:* The combination of `database`, `type` and `version` is unique.
 
-== The database tables ==
+## The database tables
 
 For each database (e.g. DB), there are six tables (e.g. DB_data, DB_schema, etc.) 
 
-=== `DB_data` ===
+### `DB_data`
 
-{{{
-   table ("DB_data") with
-      (id           : NodeId,  # key
-       schema       : SchemaId,
-       parent       : NodeId,
-       entry        : Int,
-       value        : String,
-       timesequence : TimesequenceId,
-       pre          : Int,
-       post         : Int)
-}}}
+       table ("DB_data") with
+          (id           : NodeId,  # key
+           schema       : SchemaId,
+           parent       : NodeId,
+           entry        : Int,
+           value        : String,
+           timesequence : TimesequenceId,
+           pre          : Int,
+           post         : Int)
+
 The `DB_data` table holds the tree nodes that constitute the primary data of the database.
  * `id` - unique key
  * `schema` - foreign key into Schema saying what the type of this node is
@@ -156,29 +155,28 @@ The `DB_data` table holds the tree nodes that constitute the primary data of the
  # If `schema` is `Element` then the `value` string is ignored (i.e. should be NULL).
  # `schema` can be -1. I (Stefan) believe this means we are dealing with a text node, so its `value` is non-null, and it shares its parent's pre and post number.
 
-=== `DB_timesequence` ===
-{{{
-    table ("DB_timesequence") with
-      (id    : TimesequenceId,
-       start : VersionNumber,
-       stop  : VersionNumber)
-}}}
+### `DB_timesequence` 
+
+        table ("DB_timesequence") with
+          (id    : TimesequenceId,
+           start : VersionNumber,
+           stop  : VersionNumber)
+
 The `DB_timesequence` table contains sets of intervals named by ids.
  * `id` - an id representing a set of intervals.  Not unique.
  * `start`, `stop` - start and stop times of an interval.  The value `-1` in `stop` stands for "now".
 
 *Constraints*: No two intervals associated with the same `id` overlap.
 
-=== `DB_schema` ===
-{{{
-    table ("DB_schema") with 
-      (id           : SchemaId, # key
-       type         : SchemaType,
-       name         : String,
-       parent       : SchemaId,
-       uid          : UserId,
-       timesequence : TimesequenceId)
-}}}
+### `DB_schema` 
+
+        table ("DB_schema") with 
+          (id           : SchemaId, # key
+           type         : SchemaType,
+       	   name         : String,
+       	   parent       : SchemaId,
+       	   uid          : UserId,
+       	   timesequence : TimesequenceId)
 
 The `DB_schema` table contains the schema (type structure) of the database.
  * `id` - A unique key identifying the schema node
@@ -190,17 +188,17 @@ The `DB_schema` table contains the schema (type structure) of the database.
 
 *Constraints:* The id-parent edges should form a tree.
 
-=== `DB_version` ===
-{{{
-    table ("DB_version") with 
-      (id         : VersionNumber, # key
-       name       : Date,
-       provenance : Provenance,
-       time       : Time,
-       uid        : UserId,
-       source     : String,
-       node  	  : NodeId)
-}}}
+### `DB_version` 
+
+        table ("DB_version") with 
+          (id         : VersionNumber, # key
+           name       : Date,
+           provenance : Provenance,
+           time       : Time,
+           uid        : UserId,
+           source     : String,
+           node  	  : NodeId)
+
 The `DB_version` table
  * `id` - a unique id (version number)
  * `name` - a string representation of the version's creation time.  Should be consistent with `time`.
@@ -214,16 +212,16 @@ The `DB_version` table
 *Constraints:*  
  # `source` is only meaningful for `COPY` and `IMPORT`
 
-=== `DB_annotation` ===
-{{{
-    table ("DB_annotation") with 
-      (id     : AnnotationId, # key
-       node : NodeId,
-       parent : AnnotationId,
-       date : Date,
-       text : String,
-       uid : UserId)
-}}}
+### `DB_annotation`
+
+        table ("DB_annotation") with 
+          (id     : AnnotationId, # key
+           node : NodeId,
+           parent : AnnotationId,
+           date : Date,
+           text : String,
+           uid : UserId)
+
 The `DB_annotation` table collects annotations on a given node.  These could in principle be nested but at the moment the UI does not support either behavior.  Nor can annotations be edited or deleted after being created.  Annotations are not versioned.  
  * `id` - a unique annotation id
  * `node` - target node id of the annotation
@@ -232,15 +230,15 @@ The `DB_annotation` table collects annotations on a given node.  These could in 
  * `text` - the text of the annotation
  * `uid` - user id of the creator of the annotation
 
-=== `DB_pages` ===
-{{{
-    table ("DB_pages") with 
-      (id : PageId, # key
-       name : String,
-       content : String,
-       timesequence : Time,
-       uid : UserId)
-}}}
+### `DB_pages`
+
+        table ("DB_pages") with 
+          (id : PageId, # key
+           name : String,
+           content : String,
+           timesequence : Time,
+           uid : UserId)
+
 The `DB_pages` table collects wiki pages relevant to `DB`.  Each page is basically a string.  As with annotations, there is no versioning for these pages.
  * `id` - Wiki page unique id
  * `name` - title of the page, usually in `CamelCase`
@@ -248,48 +246,48 @@ The `DB_pages` table collects wiki pages relevant to `DB`.  Each page is basical
  * `timestamp` - A system time indicating when the page was created.
  * `uid` - user ID of the creator of (this version of the) page.
 
-== PostgreSQL schema ==
+## PostgreSQL schema 
 
 This section collects commands for creating the schema from scratch. using PostgreSQL.  The `create_server` script, followed by the GUI database creation commands or scripts `database-import` and `import-presentation-files` ought to do this for you, but the schema creation code provides more detailed documentation of the types used in PostgreSQL.  See also `PSQLDatabaseConnector.java`.
 
-{{{
-CREATE TABLE _presentation
-(
-  database integer NOT NULL,
-  type integer NOT NULL,
-  version integer NOT NULL,
-  time bigint NOT NULL,
-  uid integer NOT NULL,
-  "value" text NOT NULL,
-  CONSTRAINT _presentation_pkey PRIMARY KEY (database, type, version)
-);
-
-CREATE TABLE _database
-(
-  id serial NOT NULL,
-  "name" character varying(16) NOT NULL,
-  title character varying(80) NOT NULL,
-  authentication integer NOT NULL,
-  auto_schema_changes integer NOT NULL,
-  css_version integer NOT NULL DEFAULT (-1),
-  layout_version integer NOT NULL DEFAULT (-1),
-  template_version integer NOT NULL DEFAULT (-1),
-  uid integer NOT NULL,
-  is_active integer NOT NULL DEFAULT 1,
-  CONSTRAINT _database_pkey PRIMARY KEY (id),
-  CONSTRAINT _database_name_key UNIQUE (name)
-);
-
-CREATE TABLE _user
-(
-  id serial NOT NULL,
-  "login" character varying(80) NOT NULL,
-  full_name character varying(80) NOT NULL,
-  "password" character varying(80) NOT NULL,
-  CONSTRAINT _user_pkey PRIMARY KEY (id),
-  CONSTRAINT _user_login_key UNIQUE (login)
-);
-
+    
+    CREATE TABLE _presentation    
+    (    
+          database integer NOT NULL,    
+      	  type integer NOT NULL,    
+      	  version integer NOT NULL,    
+      	  time bigint NOT NULL,    
+      	  uid integer NOT NULL,    
+      	  "value" text NOT NULL,
+  	  CONSTRAINT _presentation_pkey PRIMARY KEY (database, type, version)
+    );
+    
+    CREATE TABLE _database
+    (
+      id serial NOT NULL,
+      "name" character varying(16) NOT NULL,
+      title character varying(80) NOT NULL,
+      authentication integer NOT NULL,
+      auto_schema_changes integer NOT NULL,
+      css_version integer NOT NULL DEFAULT (-1),
+      layout_version integer NOT NULL DEFAULT (-1),
+      template_version integer NOT NULL DEFAULT (-1),
+      uid integer NOT NULL,
+      is_active integer NOT NULL DEFAULT 1,
+      CONSTRAINT _database_pkey PRIMARY KEY (id),
+      CONSTRAINT _database_name_key UNIQUE (name)
+    );
+   
+    CREATE TABLE _user
+    (
+      id serial NOT NULL,
+      "login" character varying(80) NOT NULL,
+      full_name character varying(80) NOT NULL,
+      "password" character varying(80) NOT NULL,
+      CONSTRAINT _user_pkey PRIMARY KEY (id),
+      CONSTRAINT _user_login_key UNIQUE (login)
+    );
+    
     CREATE TABLE DB_annotation
     (
       id serial NOT NULL,
@@ -300,7 +298,7 @@ CREATE TABLE _user
       uid integer NOT NULL,
       CONSTRAINT DB_annotation_pkey PRIMARY KEY (id)
     );
-
+    
     CREATE TABLE DB_data
     (
       id serial NOT NULL,
@@ -311,7 +309,7 @@ CREATE TABLE _user
       timesequence integer NOT NULL DEFAULT (-1),
       CONSTRAINT DB_data_pkey PRIMARY KEY (id)
     );
-
+    
     CREATE TABLE DB_pages
     (
       id serial NOT NULL,
@@ -321,7 +319,7 @@ CREATE TABLE _user
       uid integer NOT NULL,
       CONSTRAINT DB_pages_pkey PRIMARY KEY (id)
     );
-
+    
     CREATE TABLE DB_schema
     (
       id integer NOT NULL,
