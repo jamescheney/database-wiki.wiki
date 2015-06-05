@@ -44,7 +44,7 @@ Prerequisites:
          sh create-server.sh
 
 
-This should succeed with no output if everything is configured correctly.  You can confirm this by checking that  tables such as `_user`, `_database` and `_templates` have been added to the `dbwiki` database.
+    This should succeed with no output if everything is configured correctly.  You can confirm this by checking that  tables such as `_user`, `_database` and `_templates` have been added to the `dbwiki` database.
 
 6.  The exciting part: Start the server!
 
@@ -63,7 +63,7 @@ This should succeed with no output if everything is configured correctly.  You c
 
        http://localhost:8080
 
-using Firefox (other web browsers may work but have sometimes 
+    using Firefox (other web browsers may work but have sometimes 
 had incompatibilities).
 
 8.  Once you've confirmed that the server is running correctly, you need to load some data.  See [[LoadingData]].
@@ -78,8 +78,8 @@ If you want to do this, you should be able to figure out how from the instructio
 
 2.  It is possible to create a run configuration within Eclipse to run DBWiki with debugging enabled.  To do this:
 
-* set the `Main class` to `org.dbwiki.StartServer`
-* set the `Program arguments` to `resources/configuration/server/config`
-* set the `working directory` to the `database-wiki/` directory (the one containing `resources` as a subdirectory), NOT the workspace default
+    * set the `Main class` to `org.dbwiki.StartServer`
+    * set the `Program arguments` to `resources/configuration/server/config`
+    * set the `working directory` to the `database-wiki/` directory (the one containing `resources` as a subdirectory), NOT the workspace default
 
 
