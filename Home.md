@@ -3,7 +3,7 @@ A wiki lets users collaborate on Web content easily through a Web browser, and w
 See also:
 
   * Peter Buneman, James Cheney, Sam Lindley, and Heiko Mueller. 2011. [The Database Wiki project: a general-purpose platform for data curation and collaboration](http://doi.acm.org/10.1145/2070736.2070740). SIGMOD Rec. 40, 3 (November 2011), 15-20.
-  * [Using Links to prototype a Database Wiki]](http://www.cs.cornell.edu/conferences/dbpl2011/papers/dbpl11-cheney.pdf),  James Cheney, Sam Lindley and Heiko Mueller, DBPL 2011.
+  * [Using Links to prototype a Database Wiki](http://www.cs.cornell.edu/conferences/dbpl2011/papers/dbpl11-cheney.pdf),  James Cheney, Sam Lindley and Heiko Mueller, DBPL 2011.
 
 The Database Wiki project has been funded by Google Research Awards and the University of Edinburgh.
 
