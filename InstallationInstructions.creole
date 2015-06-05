@@ -7,55 +7,6 @@ Installation instructions for Database Wiki.
 
 = Details =
 
-=== Eclipse-based (Unix, Windows, or Mac OS X) ===
-
-Database Wiki install instructions - Windows
-
-These instructions will get you started with running Database Wiki using Eclipse for development and Subclipse to get the source code.
-
-1.  Install Eclipse from:
-
-If Eclipse  won't start up it is possible that Java is not installed
-on your system, so if necessary, Java 6 JDK e.g. from
-
-http://www.oracle.com/technetwork/java/javase/downloads/index.html
-
-2.  Start Eclipse and go to "Install new software" under Help.
-
-3.  Put the URL for Subclipse into the appropriate text box.  I used:
-
-http://subclipse.tigris.org/update_1.6.x
-
-but you can check for an updated URL at http://subclipse.tigris.org.
-
-4. Install the following:
-
-Subclipse
-Subversion Client Adapter
-Subversion JavaHL Native Library Adapter
-Core SVNKit Library
-
-and if you wish other related packages.  Also, follow the instructions at:
-
-http://subclipse.tigris.org/wiki/JavaHL
-
-to install JavaHL, if you are running anything other than 32-bit Windows.
-
-5.  Now when you create a project there should be an option to "create from 
-SVN repository".  Do that, and enter the URL:
-
-http://database-wiki.googlecode.com/svn/
-
-Then, select an appropriate subdirectory from the directory tree, such 
-as "trunk/database-wiki" or "tags/database-wiki-0.9.0".
-
-Once you've checked out the project, you should be able to build it immediately
-since all necessary libraries are included.
-
-You should then be able to follow the instructions below to configure and 
-start DatabaseWiki.
-
-
 === Unix/Cygwin/MacOS X command line: ===
 
 Prerequisites: 
@@ -122,4 +73,16 @@ had incompatibilities).
 
 === Windows command line:
 
-If you want to do this, you should be able to figure out how from the instructions above.
+If you want to do this, you should be able to figure out how from the instructions above, using the Windows cmd.exe commands such as create-server.cmd, start-server.cmd etc. instead of the Unix-style shell scripts.
+
+=== Eclipse-based (Unix, Windows, or Mac OS X) ===
+
+1.  After following the above instructions to build and configure DBWiki, you can use the Ant build file to create an Eclipse project (New Project/Java/Create from ant build file).
+
+2.  It is possible to create a run configuration within Eclipse to run DBWiki with debugging enabled.  To do this:
+
+* set the "Main class" to "org.dbwiki.StartServer"
+* set the "Program arguments" to "resources/configuration/server/config"
+* set the "working directory" to the database-wiki/ directory (the one containing "resources" as a subdirectory), NOT the workspace default
+
+
