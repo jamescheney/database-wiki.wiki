@@ -1,10 +1,10 @@
 Documentation of the URL decoding rules.
 
-= Introduction =
+# Introduction
 
 To allow more meaningful URL's (e.g., `/CIAWFB/Chile/People/Population`) a set of URL decoding rules can be specified. These rules define how to translate an URL into a node identifier. Note that each URL has to point to exactly to one node, otherwise an exception is thrown.
 
-= Rules =
+# Rules
 
 The general format of URL decoding rules is
 
