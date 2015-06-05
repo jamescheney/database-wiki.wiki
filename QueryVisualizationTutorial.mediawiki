@@ -1,4 +1,3 @@
-#summary Query and visualization tutorial using CIAWFB_CLEAN
 
 = Introduction =
 
