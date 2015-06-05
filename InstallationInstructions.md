@@ -16,12 +16,12 @@ Prerequisites:
   * postgreSQL (>= 8.4)
   * Firefox web browser (v3.6+), other standards-compliant browsers should also work
 
-1.  Check out sources:
+1. Check out sources:
 
-     svn checkout https://database-wiki.googlecode.com/svn/trunk/database-wiki
+        svn checkout https://database-wiki.googlecode.com/svn/trunk/database-wiki
 
 
-2.  Build the sources to class files:
+2. Build the sources to class files:
 
      cd database-wiki/trunk/database-wiki
      ant compile
