@@ -1,46 +1,42 @@
-#summary Documentation of the RDBMS schema used by Database Wiki
 
-= Introduction =
+# Introduction
 
 The Database Wiki uses a relational schema to store tree-structured, versioned data, along with provenance and annotations.  This page contains a description of the current version of this schema, with notes on the fields and some typical values.
 
-Note: This description is missing at least the pre and post columns in DB_data, maybe more.
+Note: This description is missing at least the `pre` and `post` columns in `DB_data`, maybe more.
 
-= Details =
+# Details
 
 We use [http://groups.inf.ed.ac.uk/links/ Links] notation to describe the tables, which maps to SQL tables/types in a hopefully obvious way.  If you don't know what that means, and it's not obvious, ask.
 
-== Basic types ==
+## Basic types 
 
 The basic types used by Database Wiki are as follows.  We use type abbreviations to aid documentation.
 
-{{{
-typename UserId         = Int;
-typename DatabaseId     = Int;
-typename ConfigFileId   = Int;
-typename SchemaId       = Int;
-typename VersionNumber  = Int;
-typename TimesequenceId = Int;
-typename NodeId	        = Int;
-typename AnnotationId   = Int;
-typename PageId         = Int;
+        typename UserId         = Int;
+        typename DatabaseId     = Int;
+        typename ConfigFileId   = Int;
+        typename SchemaId       = Int;
+        typename VersionNumber  = Int;
+        typename TimesequenceId = Int;
+        typename NodeId	        = Int;
+        typename AnnotationId   = Int;
+        typename PageId         = Int;
+        
+        typename Time           = Int; # This is a Unix/Java/RFC 1479 time
+        typename Date           = String; # This is a date/time represented as a string
+        
 
-typename Time           = Int; # This is a Unix/Java/RFC 1479 time
-typename Date           = String; # This is a date/time represented as a string
-}}}
+### Enumerated types
 
-== Enumerated types ===
+        typename SchemaType     = Int;
 
-{{{
-typename SchemaType     = Int;
-}}}
 Used in `DB_schema`.  Meaning:
  * `ATTRIBUTE` = 0 - node is an attribute (text value only)
  * `GROUP` = 1 - node is a group (i.e. a collection of elements with the same name)
 
-{{{
-typename Provenance     = Int;
-}}}
+        typename Provenance     = Int;
+
 Used in `DB_version`. Meaning:
   * `ACTIVATE` = 0 - version was restored from a previous version (currently doesn't say which one?)
   * `COPY` = 1 - version was created by copying `node` from somewhere else in the DB (given by `source_url`)
@@ -49,40 +45,40 @@ Used in `DB_version`. Meaning:
   * `INSERT` = 4 - version created by inserting subtree `node`
   * `UPDATE` = 5 - version created by updating subtree in-place.
 
-{{{
-typename Authentication = Int;
-}}}
+
+        typename Authentication = Int;
+
 Used in `_database`. Meaning:
  * `ALWAYS` = 0 - always require authentication
  * `NEVER` = 1 - never require authentication
  * `WRITE_ONLY` = 2 - require authentication only on write 
 
-{{{
-typename AutoSchemaChanges = Int;
-}}}
+
+        typename AutoSchemaChanges = Int;
+
 Used in `wiki_server_database`. Meaning:
  * `ALLOW` = 0 - Automatically add new node types if necessary
  * `IGNORE` = 1 - Ignore unknown node types
  * `NEVER` = 2 - Never change schema automatically
 
-== The server tables ==
+## The server tables
 Each instance of Database Wiki has three tables representing server information, for users, databases and configuration files:
 
-=== `_user` ===
-{{{
-  table "_user" with
-    (id       : UserId, # key
-     login    : String, 
-     full_name : String, 
-     password : String)
-}}}
+### `_user` 
+
+          table "_user" with
+            (id       : UserId, # key
+             login    : String, 
+             full_name : String, 
+             password : String)
+
 The `_user` table contains the users, ids and passwords.
  * `id` - unique integer key
  * `login` - username e.g. jcheney
  * `full_name` - e.g. "James Cheney"
  * `password` - unencrypted (!) password
 
-=== `_database` ===
+### `_database`
 {{{
 table "_database" with 
     (id                   : DatabaseId, # key
