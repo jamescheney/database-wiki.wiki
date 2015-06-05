@@ -12,5 +12,5 @@ The Database Wiki project has been funded by Google Research Awards and the Univ
 Detailed instructions for installation and loading data can be found on the following wiki pages:
 
   * [[Installation Instructions|InstallationInstructions]]
-  * [[ServletInstructions|Installation instructions for servlet-based system (experimental)]]
+  * [[Installation instructions for servlet-based system (experimental)|ServletDocumentation]]
   * [[Loading Data|LoadingData]]
