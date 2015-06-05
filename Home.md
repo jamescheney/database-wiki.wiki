@@ -7,7 +7,7 @@ See also:
 
 The Database Wiki project has been funded by Google Research Awards and the University of Edinburgh.
 
-== Installation ==
+## Installation
 
 Detailed instructions for installation and loading data can be found on the following wiki pages:
 
