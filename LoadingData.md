@@ -26,7 +26,7 @@ To import data through the web interface, you need:
 Click on `New` from the server root page.  This takes you to a form.  Fill in the short name, long name and URL fields.  The schema can be skipped if you have an XML document.  Fill in the XML document.  If no schema is specified, the response page will have tried to infer a reasonable schema and listed it above the schema textbox.
 
 
-= Loading data through the import script =
+# Loading data through the import script
 
 To import data by loading in from the import script, you need:
 
@@ -45,17 +45,17 @@ This should load the data in much the same way as loading through the web form a
 
 Importing should work while the server is running, but you need to restart the server to see the new database.
 
-= Loading presentation files =
+# Loading presentation files
 
 DatabaseWiki uses three presentation files to customize the HTML and CSS templates used for a data source and produce an easier-to-read view of the data.  These can be loaded from files using the `import-presentation-files.sh` script:
 
 
-   sh import-presentation-files DB /path/dir userid
+    sh import-presentation-files DB /path/dir userid
 
 
 This will load in the presentation files for database DB from a given path (it will expect files named DB.css, DB.html and DB.layout in directory `path/dir`), acting as user `userid`.
 
-== Example ==
+## Example
 
 To load the data in CIAWFB as the Admin user do the following:
 
