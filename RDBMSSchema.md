@@ -7,7 +7,7 @@ Note: This description is missing at least the `pre` and `post` columns in `DB_d
 
 # Details
 
-We use [http://groups.inf.ed.ac.uk/links/ Links] notation to describe the tables, which maps to SQL tables/types in a hopefully obvious way.  If you don't know what that means, and it's not obvious, ask.
+We use [Links](http) notation to describe the tables, which maps to SQL tables/types in a hopefully obvious way.  If you don't know what that means, and it's not obvious, ask.
 
 ## Basic types 
 
@@ -290,93 +290,90 @@ CREATE TABLE _user
   CONSTRAINT _user_login_key UNIQUE (login)
 );
 
-CREATE TABLE DB_annotation
-(
-  id serial NOT NULL,
-  node integer NOT NULL,
-  parent integer,
-  date character varying(80) NOT NULL,
-  "text" character varying(4000) NOT NULL,
-  uid integer NOT NULL,
-  CONSTRAINT DB_annotation_pkey PRIMARY KEY (id)
-);
+    CREATE TABLE DB_annotation
+    (
+      id serial NOT NULL,
+      node integer NOT NULL,
+      parent integer,
+      date character varying(80) NOT NULL,
+      "text" character varying(4000) NOT NULL,
+      uid integer NOT NULL,
+      CONSTRAINT DB_annotation_pkey PRIMARY KEY (id)
+    );
 
-CREATE TABLE DB_data
-(
-  id serial NOT NULL,
-  schema integer NOT NULL,
-  parent integer NOT NULL,
-  entry integer NOT NULL,
-  "value" text,
-  timesequence integer NOT NULL DEFAULT (-1),
-  CONSTRAINT DB_data_pkey PRIMARY KEY (id)
-);
+    CREATE TABLE DB_data
+    (
+      id serial NOT NULL,
+      schema integer NOT NULL,
+      parent integer NOT NULL,
+      entry integer NOT NULL,
+      "value" text,
+      timesequence integer NOT NULL DEFAULT (-1),
+      CONSTRAINT DB_data_pkey PRIMARY KEY (id)
+    );
 
-CREATE TABLE DB_pages
-(
-  id serial NOT NULL,
-  "name" character varying(255) NOT NULL,
-  "content" text NOT NULL,
-  "timestamp" bigint NOT NULL,
-  uid integer NOT NULL,
-  CONSTRAINT DB_pages_pkey PRIMARY KEY (id)
-);
+    CREATE TABLE DB_pages
+    (
+      id serial NOT NULL,
+      "name" character varying(255) NOT NULL,
+      "content" text NOT NULL,
+      "timestamp" bigint NOT NULL,
+      uid integer NOT NULL,
+      CONSTRAINT DB_pages_pkey PRIMARY KEY (id)
+    );
 
-CREATE TABLE DB_schema
-(
-  id integer NOT NULL,
-  "type" integer NOT NULL,
-  "name" character varying(255) NOT NULL,
-  parent integer NOT NULL,
-  uid integer NOT NULL,
-  CONSTRAINT DB_schema_pkey PRIMARY KEY (id),
-  CONSTRAINT DB_schema_name_parent_key UNIQUE (name, parent)
-);
+    CREATE TABLE DB_schema
+    (
+      id integer NOT NULL,
+      "type" integer NOT NULL,
+      "name" character varying(255) NOT NULL,
+      parent integer NOT NULL,
+      uid integer NOT NULL,
+      CONSTRAINT DB_schema_pkey PRIMARY KEY (id),
+      CONSTRAINT DB_schema_name_parent_key UNIQUE (name, parent)
+    );
 
 
-CREATE TABLE DB_timesequence
-(
-  id serial NOT NULL,
-  start integer NOT NULL,
-  stop integer NOT NULL,
-  CONSTRAINT DB_timesequence_pkey PRIMARY KEY (id, start)
-);
+    CREATE TABLE DB_timesequence
+    (
+      id serial NOT NULL,
+      start integer NOT NULL,
+      stop integer NOT NULL,
+      CONSTRAINT DB_timesequence_pkey PRIMARY KEY (id, start)
+    );
 
-}}}
-
-=== Views ===
+### Views 
 
 There are also some views defined on the raw tables above: `DB_vdata` contains one row for each node, time interval and associated annotations.  This is used in the main function that fetches `DatabaseNode`s from the database by node id (`DatabaseReader.java`). `DB_veindex` collects the maximum number of nodes matching a given schema node for each (`schema`, `entry`) pair.  This is used to evaluate queries that involve node position constraints (`QueryEvaluator.java`).
 
-{{{
-CREATE  VIEW DB_vdata AS 
- SELECT d.id AS n_id, 
-        d.parent AS n_parent, 
-        d.schema AS n_schema, 
-        d.entry AS n_entry, 
-        d.value AS n_value, 
-        t.start AS t_start, 
-        t.stop AS t_stop, 
-        a.id AS a_id, 
-        a.date AS a_date, 
-        a.uid AS a_uid, 
-        a.text AS a_text
-   FROM DB_data d
-   LEFT JOIN DB_timesequence t ON d."timesequence" = t.id
-   LEFT JOIN DB_annotation a ON d.id = a.node;
 
-CREATE VIEW DB_veindex AS 
- SELECT q.entry, q.schema, max(q.cnt) AS max_count
-   FROM ( SELECT DB_data.entry, 
-                 DB_data.parent, 
-                 DB_data.schema, 
-                 count(*) AS cnt
-           FROM DB_data
-          WHERE DB_data.schema >= 0
-          GROUP BY DB_data.entry, DB_data.parent, DB_data.schema) q
-  GROUP BY q.entry, q.schema;
-}}}
+    CREATE  VIEW DB_vdata AS 
+     SELECT d.id AS n_id, 
+            d.parent AS n_parent, 
+            d.schema AS n_schema, 
+            d.entry AS n_entry, 
+            d.value AS n_value, 
+            t.start AS t_start, 
+            t.stop AS t_stop, 
+            a.id AS a_id, 
+            a.date AS a_date, 
+            a.uid AS a_uid, 
+            a.text AS a_text
+       FROM DB_data d
+       LEFT JOIN DB_timesequence t ON d."timesequence" = t.id
+       LEFT JOIN DB_annotation a ON d.id = a.node;
+    
+    CREATE VIEW DB_veindex AS 
+     SELECT q.entry, q.schema, max(q.cnt) AS max_count
+       FROM ( SELECT DB_data.entry, 
+                     DB_data.parent, 
+                     DB_data.schema, 
+                     count(*) AS cnt
+               FROM DB_data
+              WHERE DB_data.schema >= 0
+              GROUP BY DB_data.entry, DB_data.parent, DB_data.schema) q
+      GROUP BY q.entry, q.schema;
 
-=== MySQL schema ===
+### MySQL schema
 
 MySQL is also supported (but not extensively tested).  The schemas are similar but not identical to the above; see `MySQLDatabaseConnector.java` for the differences.
