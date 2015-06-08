@@ -18,7 +18,7 @@ Prerequisites:
 
 1. Check out sources:
 
-        svn checkout https://database-wiki.googlecode.com/svn/trunk/database-wiki
+        git clone https://github.com/jamescheney/database-wiki.git
 
 
 2. Build the sources to class files:
