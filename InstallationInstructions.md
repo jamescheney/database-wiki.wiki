@@ -35,7 +35,9 @@ Prerequisites:
         cp config.sample config
         cp users.sample users
 
-    Edit `config` so that `JDBC_USER` is the username (e.g. dbwiki) and `JDBC_PASSWORD` is that user's password.  For a local PostgreSQL server running on the default port, the `JDBC_URL` parameter should be set to `jdbc:postgresql://localhost`.  If the PostgreSQL server  you want to use is remote, then change `JDBC_URL` to point to the  appropriate host instead of `localhost`.  
+    Edit `config` so that `JDBC_USER` is the username (e.g. dbwiki) and `JDBC_PASSWORD` is that user's password. 
+
+    The `JDBC_URL` parameter should be set to point to the database server set up in step 3, using [JDBC connection string format](http://docs.oracle.com/javase/tutorial/jdbc/basics/connecting.html). For a local PostgreSQL server running on the default port, the `JDBC_URL` parameter should be set to `jdbc:postgresql://localhost`.  If the PostgreSQL server  you want to use is remote, then change `JDBC_URL` to point to the  appropriate host instead of `localhost`.  
 
 5.  Change back to the root of the source tree and initialize the
  database:
