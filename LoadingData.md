@@ -55,7 +55,7 @@ DatabaseWiki uses three presentation files to customize the HTML and CSS templat
 
 This will load in the presentation files for database DB from a given path (it will expect files named DB.css, DB.html and DB.layout in directory `path/dir`), acting as user `userid`.
 
-## Example
+## Example (Unix/Mac OSX)
 
 To load the data in CIAWFB as the Admin user do the following:
 
@@ -65,3 +65,14 @@ To load the data in CIAWFB as the Admin user do the following:
 Similarly, to load the presentation for CIAWFB do the following:
 
     sh import-presentation-files.sh CIAWFB data/CIAWFB/presentation/ Admin
+
+## Example (Windows)
+
+To load the data in CIAWFB as the Admin user do the following:
+
+    database-import.cmd CIAWFB CIA_World_Factbook /CIAWFB/COUNTRY data/CIAWFB/CIAWFB_20100124_064501.xml.gz Admin
+
+
+Similarly, to load the presentation for CIAWFB do the following:
+
+    import-presentation-files.cmd CIAWFB data/CIAWFB/presentation/ Admin
