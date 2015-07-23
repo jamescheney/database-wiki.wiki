@@ -68,7 +68,7 @@ Similarly, to load the presentation for CIAWFB do the following:
 
 ## Example (Windows)
 
-To load the data in CIAWFB as the Admin user do the following:
+To load the data in CIAWFB as the Admin user do the following (using Windows cmd.exe):
 
     .\database-import.cmd CIAWFB CIA_World_Factbook /CIAWFB/COUNTRY data/CIAWFB/CIAWFB_20100124_064501.xml.gz Admin
 
