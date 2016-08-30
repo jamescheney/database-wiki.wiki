@@ -2,7 +2,7 @@
 DBWiki already has a built-in authentication system with user roles.The `org.dbwiki.data.security` package provides fine-grained security policies.
 
 ## Access control model and controlled operations
-Once you entered to the Edinburgh Database Wiki page,you can start to use it without login on the system. However there are different accesses for different users. 
+Once you entered to the DBWiki page,you can start to use it without login on the system. However there are different accesses for different users. 
 
 ## Changing permissions
 There exist 4 types of permissions: Read Permission, Insert Permission, Delete Permission, Update permission. Only administrators can manage with permissions for other users with limited access. In addition, it is possible to change permissions for each entries of the database.  
