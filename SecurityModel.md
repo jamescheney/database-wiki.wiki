@@ -1,7 +1,9 @@
 DBWiki has a built-in authentication system with simple user roles. Administrators can take any action, ordinary users abilities are limited by the access control policy. 
 
 # Access control model and controlled operations
-Once you visit DBWiki page, you can start to use it without logging on the system. However there are 3 levels of granularity for permissions:
+Once you visit DBWiki page, you can start to use it without logging on the system. You are also able to read or write data on Databases. However you don't have an access to the menu. For example if you want to edit its authentication mode, reset the database or manage users, you need to login to the system. 
+
+There are 3 levels of granularity for permissions:
 
 * Authentication mode: set by the three flags "Never login (NO AUTHENTICATION), Login for updates (WRITE-ONLY AUTHENTICATION), or Always login (FULL AUTHENTICATION)" on the "Edit Database Wiki" page, which determine whether a user needs to log in for write access or both read and write access.
 
@@ -26,3 +28,5 @@ To manage the authorization policy for a collection:
 
 # Policies' priority 
 The permission set at the collection-level may differ from these at the entry-level. If this is the case, the user is granted access if either the collection-level or entry-level permission is "Yes". Therefore, collection-level permissions grant access to all elements of a collection, while entry-level permissions grant access to single entries if the collection-level access is not granted. Let's say that Alice can edit countries but the entry for concrete country, e.g. Argentina, says Alice cannot edit. It means that the collection-level authorization has a privilege on the entry-level authorization. In other words, Alice is allowed to edit Argentina, if permission is set to her as 'yes' on collection-level, even there is 'no' on entry-level for Argentina. 
+
+
