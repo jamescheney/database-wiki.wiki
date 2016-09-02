@@ -14,14 +14,15 @@ The user interface of **Manage Users** page, to which you can access through "Us
 
 # Changing permissions
 There exist 4 types of permissions: Read Permission, Insert Permission, Delete Permission, and Update Permission. Only administrators can manage the permissions of other users. In addition, it is possible to set permissions for each entry of the database. On the **Manage Authorization** page you can easily set permissions for all users and by going to `Manage by Entries`, you are able to set permissions for each entry on the database. Below there are examples on changing permissions in each levels of authorization.
-For setting a collections authentication policy to "Login for updates": 
-1. Go to the main Database Wiki page 
-2. Click on the "Edit" menu for the database whose authentication policy you want to change 
-3. On the resulting page click on the radio button for "Login for updates (WRITE-ONLY AUTHENTICATION)".
 
-To manage the authorization policy for a collection
-1. Below near **Authorization by users** click to the link "Manage access authority"1. 
-2. On the resulting "Manage Authorization" page click on the radio button under **Update Permission** for the user you want to set.
+For setting a collection's authentication policy to "Login for updates": 
+* Go to the main Database Wiki page
+* Click on the "Edit" menu for the database whose authentication policy you want to change 
+* On the resulting page click on the radio button for "Login for updates (WRITE-ONLY AUTHENTICATION)".
+
+To manage the authorization policy for a collection:
+* Below near **Authorization by users** click to the link "Manage access authority"
+* On the resulting "Manage Authorization" page click on the radio button under **Update Permission** for the user you want to set.
 
 # Policies' priority 
-The permission set at the collection-level may differ from these at the entry-level. If this is the case, the user is granted access if either the collection-level or entry-level permissiion is "Yes". Let's say that Alice can edit countries but the entry for concrete country, e.g. Argentina, says Alice cannot edit. It means that the collection-level authorization has a privilege on the entry-level authorization. In other words, Alice is allowed to edit Argentina, if permission is set to her as 'yes' on collection-level, even there is 'no' on entry-level for Argentina. 
+The permission set at the collection-level may differ from these at the entry-level. If this is the case, the user is granted access if either the collection-level or entry-level permission is "Yes". Therefore, collection-level permissions grant access to all elements of a collection, while entry-level permissions grant access to single entries if the collection-level access is not granted. Let's say that Alice can edit countries but the entry for concrete country, e.g. Argentina, says Alice cannot edit. It means that the collection-level authorization has a privilege on the entry-level authorization. In other words, Alice is allowed to edit Argentina, if permission is set to her as 'yes' on collection-level, even there is 'no' on entry-level for Argentina. 
