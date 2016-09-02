@@ -3,7 +3,7 @@ DBWiki already has a built-in authentication system with user roles.The `org.dbw
 # Access control model and controlled operations
 Once you entered to the DBWiki page,you can start to use it without login on the system. However there are 3 levels of granularity for permissions:
 
-* Authentication mode:set by the three flags "Never login (_NO AUTHENTICATION_), Login for updates (_WRITE-ONLY AUTHENTICATION_), or Always login (_FULL AUTHENTICATION_)" on the "Edit Database Wiki" page, which determine whether a user needs to log in for write access or both read and write access.
+* Authentication mode:set by the three flags "Never login (NO AUTHENTICATION), Login for updates (WRITE-ONLY AUTHENTICATION), or Always login (FULL AUTHENTICATION)" on the "Edit Database Wiki" page, which determine whether a user needs to log in for write access or both read and write access.
 
 * Collection-level authorization:sets whether a user is allowed or not allowed to read insert, delete or update data for a whole collection, in the "Manage access authority" page.
 
