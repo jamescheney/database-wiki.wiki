@@ -1,7 +1,7 @@
-DBWiki has a built-in authentication system with simple user roles. Administrators can take any action, ordinary users abilities are limited by the access control policy. 
+DBWiki has a built-in authentication system with simple user roles. Administrators can take any action, ordinary users' abilities are limited by the access control policy. 
 
 # Access control model and controlled operations
-Once you visit DBWiki page, you can start to use it without logging on the system. You are also able to read or write data on Databases. However you don't have an access to the menu. For example if you want to edit its authentication mode, reset the database or manage users, you need to login to the system. 
+Once you visit DBWiki page, you can start to use it without logging on the system. You are also able to read or write data on Databases. However you don't have an access to the menu. For example if you want to edit its authentication mode, reset the database or manage users, you need to login to the system with the rights of administrator. 
 
 There are 3 levels of granularity for permissions:
 
@@ -16,6 +16,8 @@ The user interface of **Manage Users** page, to which you can access through "Us
 
 # Changing permissions
 There exist 4 types of permissions: Read Permission, Insert Permission, Delete Permission, and Update Permission. Only administrators can manage the permissions of other users. In addition, it is possible to set permissions for each entry of the database. On the **Manage Authorization** page you can easily set permissions for all users and by going to `Manage by Entries`, you are able to set permissions for each entry on the database. Below there are examples on changing permissions in each levels of authorization.
+
+For changing the authentication policy 
 
 For setting a collection's authentication policy to "Login for updates": 
 * Go to the main Database Wiki page
