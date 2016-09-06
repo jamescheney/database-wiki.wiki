@@ -19,7 +19,7 @@ There exist 4 types of permissions: Read Permission, Insert Permission, Delete P
 
 For changing the authentication policy:
 * Go to the main Database Wiki page
-* Click on the "Edit" menu for the database whose authentication policy you want to change.  
+* Click on the "Edit" menu for the database whose authentication policy you want to change  
 * Set the policy and click on "Save".
 
 For setting a collection's authentication policy to "Login for updates": 
@@ -29,12 +29,14 @@ For setting a collection's authentication policy to "Login for updates":
 
 To manage the authorization policy for a collection:
 * Below near **Authorization by users** click to the link "Manage access authority"
-* On the resulting "Manage Authorization" page click on the radio button under one of the 4 permissions there for the user you want to set.
+* On the resulting "Manage Authorization" page click on the radio button under one of the 4 permissions there for the user you want to set
+* Click on "Save" to save the updated permission.
 
 For changing the authorization policy for a given entry:
-* Below near **Authorization by users** click to the link "Manage access authority"
+* Below near **Authorization by users** click on the link "Manage access authority"
 * On the resulting "Manage Authorization" page go by the link **Manage By Entries** 
-* On the resulting page set permissions for each entries.
+* On the resulting page set permissions for each entries
+* Click on "Save" to save the updated permission.
 
 # Policies' priority 
 The permission set at the collection-level may differ from these at the entry-level. If this is the case, the user is granted access if either the collection-level or entry-level permission is "Yes". Therefore, collection-level permissions grant access to all elements of a collection, while entry-level permissions grant access to single entries if the collection-level access is not granted. Let's say that Alice can edit countries but the entry for concrete country, e.g. Argentina, says Alice cannot edit. It means that the collection-level authorization has a privilege on the entry-level authorization. In other words, Alice is allowed to edit Argentina, if permission is set to her as 'yes' on collection-level, even there is 'no' on entry-level for Argentina. 
